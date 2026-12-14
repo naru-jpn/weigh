@@ -1,0 +1,4 @@
+{"context": "Job failed.", "questions": [{"type": "predicate", "instructions": "Did the job fail?", "gold": true}]}
+{"context": "Job succeeded.", "questions": [{"type": "predicate", "instructions": "Did the job fail?", "gold": false}]}
+{"context": "Job stopped with an error.", "questions": [{"type": "predicate", "instructions": "Did the job fail?", "gold": true}]}
+{"context": "Job finished successfully.", "questions": [{"type": "predicate", "instructions": "Did the job fail?", "gold": false}]}

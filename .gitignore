@@ -1,0 +1,14 @@
+.venv/
+logs/
+data/
+/models/
+/dist/
+*.safetensors
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.ruff_cache/
+.env
+.env.*
+!.env.example

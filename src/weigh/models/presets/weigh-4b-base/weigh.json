@@ -1,0 +1,31 @@
+{
+  "name": "weigh-4b-base",
+  "base_model": "mlx-community/Qwen3.5-4B-4bit",
+  "adapter": null,
+  "lora": {
+    "rank": 16,
+    "scale": 2.0
+  },
+  "calibration": {
+    "predicate": {
+      "a": 1.0,
+      "b": 0.0
+    },
+    "choice": {
+      "temperature": 1.0
+    },
+    "score": {
+      "temperature": 1.0
+    }
+  },
+  "images": {
+    "max_images": 8,
+    "max_pixels": {
+      "low": 409600,
+      "auto": 1048576,
+      "high": 2097152,
+      "original": 4194304
+    },
+    "high_upscale": 1.5
+  }
+}
