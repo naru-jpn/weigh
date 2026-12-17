@@ -7,20 +7,45 @@ choices, scores and integers you can use directly in code.
 
 ![Night Watch — A lighthouse shines across the sea above a sailboat under the moon.](docs/assets/night-watch.svg)
 
-[Quick start](#quick-start) · [Python](#python) · [Examples](examples/README.md) · [Benchmarks](#benchmarks) · [API](docs/api.md)
+[Install](#installation) · [Quick start](#quick-start) · [Examples](#examples) · [Python](#python) · [Benchmarks](#benchmarks) · [API](docs/api.md)
 
-## Quick start
+## Installation
 
-Use an Apple Silicon Mac, Python 3.12 and [uv](https://docs.astral.sh/uv/).
-From the repository root, install the dependencies and check your environment.
+You need an Apple Silicon Mac, Python 3.12 and [uv](https://docs.astral.sh/uv/).
+Choose the CLI for your own inputs or clone the repository to run the bundled examples.
+
+### Install the CLI
 
 ```sh
-uv sync --extra dev
+uv tool install --python 3.12 git+https://github.com/naru-jpn/weigh.git
+weigh doctor
+```
+
+### From source
+
+```sh
+git clone https://github.com/naru-jpn/weigh.git
+cd weigh
+uv sync --python 3.12
 uv run weigh doctor
 ```
 
-Ask a question directly from the command line. The first run downloads the
-model weights from Hugging Face. Inference runs on your Mac.
+## Quick start
+
+Ask a yes-or-no question about a short report. If you installed from source,
+use `uv run weigh` in place of `weigh` from the repository root.
+
+```sh
+weigh decide "Did the job fail?" --text "The job stopped with an error."
+```
+
+The first run downloads model weights from Hugging Face. Inference runs on
+your Mac. The result gives a probability for each answer.
+
+## Examples
+
+The [bundled examples](examples/README.md) use the [source checkout](#from-source).
+Try the sample dashboard from the repository root.
 
 ```sh
 uv run weigh decide "Is a warning displayed?" --image examples/assets/monitor.png
@@ -31,11 +56,9 @@ Yes  0.9767
 No   0.0233
 ```
 
-Try a text report, choose from a list or read a number as JSON.
+Choose from a list or read a number as JSON.
 
 ```sh
-uv run weigh decide "Did the job fail?" --text "The job stopped with an error."
-
 uv run weigh decide "Which region is shown?" --image examples/assets/monitor.png \
   --choices us-east ap-northeast eu-west
 
@@ -61,30 +84,21 @@ The score is the expected level on a scale from low (0) through medium (1)
 to high (2). These are model predictions from one run. Check them against
 your own data before choosing a threshold.
 
-### Install the CLI
-
-With access to the source on GitHub, you can install the CLI without a checkout.
-
-```sh
-uv tool install --python 3.12 git+https://github.com/naru-jpn/weigh.git
-weigh doctor
-```
-
-Use `weigh` in place of `uv run weigh` with this installation.
-The sample images, scripts and training data live in the source checkout.
-
 ## Python
 
-For repeated calls, keep the model loaded in a local server.
+For repeated calls, keep the model loaded in a local server. From the
+[source checkout](#from-source), install the example dependencies, including
+the OpenAI Python SDK, and start the server.
 
 ```sh
+uv sync --extra dev
 uv run weigh serve --model weigh-2b-base
 ```
 
 If port 8000 is busy, add `--port 8001` and run `export WEIGH_BASE_URL=http://127.0.0.1:8001/v1`
 in the terminal running the examples.
 
-In another terminal, run `uv run python examples/quickstart.py`.
+In another terminal, run `uv run python examples/quickstart.py` from the repository root.
 The [example](examples/quickstart.py) uses the OpenAI Python SDK with a local
 base URL. The default server listens on loopback and needs no API key.
 The placeholder satisfies the SDK.
