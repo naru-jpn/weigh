@@ -1,4 +1,4 @@
-# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/beam-dark.svg"><img src="docs/assets/beam.svg" width="44" height="44" alt=""></picture> weigh
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/beam-dark.svg"><img align="absmiddle" src="docs/assets/beam.svg" width="44" height="44" alt=""></picture> weigh
 
 **Local decisions for images and text on Apple Silicon.**
 
