@@ -1,27 +1,13 @@
-# weigh
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/beam-dark.svg"><img src="docs/assets/beam.svg" width="44" height="44" alt=""></picture> weigh
 
 **Local decisions for images and text on Apple Silicon.**
 
 Ask up to 400 questions about the same input in one request. Get probabilities,
 choices, scores and integers you can use directly in code.
 
+![Night Watch — A lighthouse shines across the sea above a sailboat under the moon.](docs/assets/night-watch.svg)
+
 [Quick start](#quick-start) · [Python](#python) · [Examples](examples/README.md) · [Benchmarks](#benchmarks) · [API](docs/api.md)
-
-![A fictional queue monitor showing a latency warning in ap-northeast, 142 pending jobs and 8 of 12 workers active](examples/assets/monitor.png)
-
-Here’s what `weigh-2b-base` returned for [five questions in one request](examples/batch_questions.py).
-
-| Question | Type | Result |
-| --- | --- | --- |
-| Is a warning displayed? | `predicate` | 97.67% probability of yes |
-| Does it say maintenance mode? | `predicate` | 13.30% probability of yes |
-| Which region is shown? | `choice` | `ap-northeast` (99.80%) |
-| Rate the severity of the warning. | `score` | 1.83 / 2 |
-| How many pending jobs are shown? | `integer` | **142** |
-
-The score is the expected level on a scale from low (0) through medium (1)
-to high (2). These are model predictions from one run. Check them against
-your own data before choosing a threshold.
 
 ## Quick start
 
@@ -56,6 +42,24 @@ uv run weigh decide "Which region is shown?" --image examples/assets/monitor.png
 uv run weigh decide "How many pending jobs are shown?" --image examples/assets/monitor.png \
   --integer --minimum 0 --maximum 10000 --json
 ```
+
+### Five questions about one image
+
+![A fictional queue monitor showing a latency warning in ap-northeast, 142 pending jobs and 8 of 12 workers active](examples/assets/monitor.png)
+
+Here’s what `weigh-2b-base` returned for [five questions in one request](examples/batch_questions.py).
+
+| Question | Type | Result |
+| --- | --- | --- |
+| Is a warning displayed? | `predicate` | 97.67% probability of yes |
+| Does it say maintenance mode? | `predicate` | 13.30% probability of yes |
+| Which region is shown? | `choice` | `ap-northeast` (99.80%) |
+| Rate the severity of the warning. | `score` | 1.83 / 2 |
+| How many pending jobs are shown? | `integer` | **142** |
+
+The score is the expected level on a scale from low (0) through medium (1)
+to high (2). These are model predictions from one run. Check them against
+your own data before choosing a threshold.
 
 ### Install the CLI
 
