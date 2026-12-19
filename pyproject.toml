@@ -2,7 +2,7 @@
 name = "weigh"
 version = "0.1.0"
 description = "Local decisions for images and text on Apple Silicon with MLX, LoRA training and probability calibration"
-readme = "README.md"
+readme = "PYPI.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
@@ -29,6 +29,12 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.11", "openai>=3.46"]
 
+[project.urls]
+Homepage = "https://github.com/naru-jpn/weigh"
+Documentation = "https://github.com/naru-jpn/weigh/tree/main/docs"
+Issues = "https://github.com/naru-jpn/weigh/issues"
+Releases = "https://github.com/naru-jpn/weigh/releases"
+
 [project.scripts]
 weigh = "weigh.cli:main"
 
@@ -44,7 +50,7 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/weigh", "/tests", "/scripts", "/examples", "/docs", "/README.md", "/CONTRIBUTING.md", "/LICENSE", "/pyproject.toml", "/uv.lock"]
+include = ["/src/weigh", "/tests", "/scripts", "/examples", "/docs", "/README.md", "/PYPI.md", "/CONTRIBUTING.md", "/LICENSE", "/pyproject.toml", "/uv.lock"]
 exclude = ["*.safetensors", "**/__pycache__"]
 
 [tool.ruff]
