@@ -17,7 +17,7 @@ Choose the CLI for your own inputs or clone the repository to run the bundled ex
 ### Install the CLI
 
 ```sh
-uv tool install --python 3.12 git+https://github.com/naru-jpn/weigh.git
+uv tool install --python 3.12 weigh
 weigh doctor
 ```
 
